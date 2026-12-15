@@ -79,28 +79,10 @@ updates:
       directory: "/vendor-bin/phpunit/"
       schedule:
           interval: "daily"
-      allow:
-          - dependency-type: "direct"
-      assignees:
-          - "Aerendir"
-      reviewers:
-          - "Aerendir"
-      commit-message:
-          # Prefix all commit messages with "npm"
-          prefix: "[PHP]"
-      labels:
-          - "Dependabot"
-          - "[Type] Dependencies"
-          - "[Lang] PHP"
-          - "[Status] Automerge"
-      open-pull-requests-limit: 1000
-    # Phan through Bamarni
-    - package-ecosystem: "composer"
-      versioning-strategy: increase
-      target-branch: "master"
-      directory: "/vendor-bin/phan/"
-      schedule:
-          interval: "daily"
+      ignore:
+          # PHPUnit 12 requires PHP 8.3 and 13 requires 8.4.1, while the library supports PHP 8.2.
+          - dependency-name: "phpunit/phpunit"
+            versions: [ ">=12.2" ]
       allow:
           - dependency-type: "direct"
       assignees:

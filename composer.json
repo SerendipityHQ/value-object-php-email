@@ -62,11 +62,7 @@
         "bin": "echo 'bin not installed'",
         "bl": [
             "@bl:phpstan",
-            "@bl:phan",
             "@bl:psalm"
-        ],
-        "bl:phan": [
-            "vendor-bin/phan/vendor/bin/phan --dead-code-detection --save-baseline .baseline-phan.php --color --color-scheme=eclipse_dark"
         ],
         "bl:phpstan": [
             "vendor/bin/phpstan analyse --generate-baseline .baseline-phpstan.neon"
@@ -149,9 +145,6 @@
             "@val:cn",
             "composer audit",
             "composer validate --strict --check-lock"
-        ],
-        "val:phan": [
-            "vendor-bin/phan/vendor/bin/phan --dead-code-detection --color --color-scheme=eclipse_dark"
         ],
         "val:phpcs": [
             "vendor-bin/phpcs/vendor/bin/php-cs-fixer fix --allow-risky yes -v --dry-run"
